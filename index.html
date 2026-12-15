@@ -3,981 +3,681 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Хаб 18+ | Взрослая жизнь без паники</title>
+    <title>Взрослая жизнь — простой гид</title>
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Хаб 18+">
-    <meta name="theme-color" content="#09090b">
-    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Гид 18+">
     <style>
         :root {
-            --bg: #09090b;
-            --card: rgba(24, 24, 27, 0.75);
-            --card-solid: #18181b;
-            --text: #f4f4f5;
-            --muted: #a1a1aa;
-            --border: rgba(255, 255, 255, 0.08);
-            --accent: #a855f7;
-            --accent2: #22d3ee;
-            --green: #10b981;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-2: #f1f5f9;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --green: #16a34a;
+            --red: #dc2626;
+            --amber: #d97706;
+            --radius: 14px;
+        }
+        body.dark {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-2: #334155;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #334155;
+            --accent: #3b82f6;
+            --accent-soft: rgba(59, 130, 246, 0.15);
+            --green: #22c55e;
             --red: #ef4444;
             --amber: #f59e0b;
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
-            min-height: 100vh;
-            padding: 20px 16px 60px;
-            background-image:
-                radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.18), transparent 35%),
-                radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.14), transparent 35%);
-            background-attachment: fixed;
+            line-height: 1.5;
+            padding-bottom: 60px;
         }
-        .container { max-width: 980px; margin: 0 auto; }
+        .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px; }
 
-        header { text-align: center; margin-bottom: 24px; }
-        .badge {
-            display: inline-block; padding: 5px 12px; border-radius: 999px;
-            background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.35);
-            color: #d8b4fe; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
-            margin-bottom: 10px; text-transform: uppercase;
+        /* Header */
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.3px; }
+        .icon-btn {
+            background: var(--surface); border: 1px solid var(--border); color: var(--text);
+            width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center;
         }
-        h1 {
-            font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 0 0 8px; line-height: 1.1;
-            background: linear-gradient(90deg, #fff, #d8b4fe, #67e8f9);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0 auto; max-width: 620px; line-height: 1.45; }
+        .hero h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 6px; letter-spacing: -0.5px; }
+        .hero p { margin: 0 0 16px; color: var(--muted); font-size: 0.98rem; }
 
-        .age-switch {
-            display: flex; justify-content: center; gap: 8px; margin-top: 16px;
+        /* Age toggle */
+        .segmented {
+            display: inline-flex; background: var(--surface-2); padding: 4px; border-radius: 10px;
+            border: 1px solid var(--border); margin-bottom: 20px;
         }
-        .age-btn {
-            padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
-            background: var(--card-solid); color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.9rem;
+        .seg-btn {
+            border: none; background: transparent; color: var(--muted); font-weight: 600;
+            padding: 8px 16px; border-radius: 7px; cursor: pointer; font-size: 0.9rem;
         }
-        .age-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+        .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
 
-        .progress-card {
-            background: var(--card); backdrop-filter: blur(12px);
-            border: 1px solid var(--border); border-radius: 18px;
-            padding: 16px 18px; margin: 22px 0;
-            display: flex; flex-direction: column; gap: 10px;
+        /* Tabs */
+        .tabs {
+            display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--border);
+            margin-bottom: 24px; padding-bottom: 2px;
         }
-        .progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 600; }
-        .progress-top span:last-child { color: var(--accent2); }
-        .bar-bg { width: 100%; height: 10px; background: #27272a; border-radius: 999px; overflow: hidden; }
-        .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; transition: width 0.35s ease; }
-
-        .search-wrap { position: relative; margin-bottom: 14px; }
-        .search-wrap input {
-            width: 100%; padding: 16px 18px 16px 46px; border-radius: 16px;
-            border: 1px solid var(--border); background: var(--card-solid);
-            color: var(--text); font-size: 1rem; outline: none; transition: 0.2s;
+        .tab {
+            padding: 10px 14px; border: none; background: transparent; color: var(--muted);
+            font-weight: 600; font-size: 0.95rem; cursor: pointer; border-bottom: 2px solid transparent;
+            white-space: nowrap;
         }
-        .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2); }
-        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); opacity: 0.6; font-size: 1.1rem; }
+        .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-        .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; scrollbar-width: none; }
-        .filters::-webkit-scrollbar { display: none; }
-        .filter-btn {
-            white-space: nowrap; padding: 9px 14px; border-radius: 999px;
-            border: 1px solid var(--border); background: var(--card-solid);
-            color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.2s;
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* Search */
+        .search {
+            width: 100%; padding: 14px 16px; border-radius: var(--radius);
+            border: 1px solid var(--border); background: var(--surface); color: var(--text);
+            font-size: 1rem; outline: none; margin-bottom: 14px;
         }
-        .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+        .search:focus { border-color: var(--accent); }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+        /* Category pills */
+        .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
+        .pill {
+            border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+            padding: 7px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; white-space: nowrap;
+        }
+        .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+        /* Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
         .card {
-            background: var(--card); backdrop-filter: blur(12px);
-            border: 1px solid var(--border); border-radius: 18px; padding: 18px;
-            cursor: pointer; transition: transform 0.15s, border-color 0.2s;
-            display: flex; flex-direction: column; gap: 10px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 16px; cursor: pointer; transition: border-color 0.15s, transform 0.1s;
+            display: flex; flex-direction: column; gap: 8px;
         }
-        .card:hover { transform: translateY(-3px); border-color: rgba(168, 85, 247, 0.5); }
-        .card:active { transform: scale(0.98); }
-        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .card-icon { font-size: 1.8rem; line-height: 1; }
-        .tag { font-size: 0.7rem; padding: 4px 8px; border-radius: 6px; background: #27272a; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-        .card h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
-        .card p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.45; flex: 1; }
-        .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--accent2); font-weight: 600; margin-top: 4px; }
-        .urgent { color: var(--amber); }
+        .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+        .card-head { display: flex; justify-content: space-between; align-items: center; }
+        .card-icon { font-size: 1.4rem; }
+        .badge-urgent { font-size: 0.72rem; font-weight: 700; color: var(--amber); background: rgba(217,119,6,0.12); padding: 3px 8px; border-radius: 6px; }
+        .card h3 { margin: 0; font-size: 1rem; }
+        .card p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1; }
 
-        /* Общие блоки */
-        .panel {
-            margin-top: 30px; background: var(--card); border: 1px solid var(--border);
-            border-radius: 18px; padding: 20px;
+        /* Section blocks */
+        .block {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 20px; margin-bottom: 16px;
         }
-        .panel h2 { margin: 0 0 6px; font-size: 1.35rem; display: flex; align-items: center; gap: 8px; }
-        .panel .panel-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+        .block h2 { margin: 0 0 4px; font-size: 1.15rem; }
+        .block .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
 
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .form-field { display: flex; flex-direction: column; gap: 5px; }
-        .form-field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-        .form-field input, .form-field select {
-            width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
-            background: #000; color: var(--text); font-size: 0.95rem; outline: none;
+        /* Forms */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+        .field { display: flex; flex-direction: column; gap: 4px; }
+        .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+        .field input, .field select {
+            padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none;
         }
-        .form-field input:focus, .form-field select:focus { border-color: var(--accent); }
-
-        .calc-result {
-            margin-top: 16px; background: #000; border: 1px solid var(--accent);
-            border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px;
-        }
-        .calc-result .row { display: flex; justify-content: space-between; font-size: 0.95rem; }
-        .calc-result .total { font-size: 1.25rem; font-weight: 800; color: var(--green); border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px; }
+        .field input:focus, .field select:focus { border-color: var(--accent); }
+        details { margin: 10px 0; }
+        summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; color: var(--accent); }
 
         .btn {
-            padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
-            cursor: pointer; border: none; color: #000; background: var(--accent);
+            background: var(--accent); color: #fff; border: none; padding: 11px 16px;
+            border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer;
         }
-        .btn:hover { background: #9333ea; }
-        .btn.secondary { background: #27272a; color: #fff; border: 1px solid var(--border); }
-        .btn.small { padding: 9px 12px; font-size: 0.85rem; }
+        .btn:hover { opacity: 0.92; }
+        .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+        .btn.small { padding: 8px 12px; font-size: 0.85rem; }
 
-        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-
-        /* Генератор заявления */
-        .doc-output {
-            margin-top: 14px; background: #f8fafc; color: #000; padding: 18px;
-            border-radius: 10px; font-family: 'Times New Roman', serif; font-size: 0.95rem;
-            white-space: pre-wrap; display: none; border: 1px solid #000;
+        .result-box {
+            margin-top: 14px; background: var(--bg); border: 1px solid var(--border);
+            border-radius: 10px; padding: 14px; display: none;
         }
+        .res-line { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 4px; }
+        .res-total { font-weight: 800; font-size: 1.1rem; color: var(--green); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; }
 
-        /* Регион контакты */
-        .contacts-box {
-            margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
-        }
-        .contact-card { background: #000; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-        .contact-card .c-title { font-weight: 700; font-size: 0.9rem; color: var(--accent2); margin-bottom: 4px; }
-        .contact-card .c-val { font-size: 0.9rem; color: #e4e4e7; line-height: 1.4; }
-
-        /* Календарь */
-        .cal-list { display: flex; flex-direction: column; gap: 10px; }
-        .cal-item {
+        /* Checklist & Calendar */
+        .list { display: flex; flex-direction: column; gap: 8px; }
+        .list-item {
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            background: #000; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+            padding: 12px 14px; cursor: pointer;
         }
-        .cal-item .cal-left { display: flex; flex-direction: column; gap: 3px; }
-        .cal-item .cal-title { font-weight: 700; font-size: 0.98rem; }
-        .cal-item .cal-date { color: var(--accent2); font-size: 0.82rem; font-weight: 600; }
-        .cal-item .cal-desc { color: var(--muted); font-size: 0.82rem; }
-        .cal-check {
-            width: 26px; height: 26px; border-radius: 8px; border: 2px solid #52525b;
-            background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;
-            color: #000; font-weight: 900; flex-shrink: 0;
-        }
-        .cal-check.done { background: var(--green); border-color: var(--green); }
-
-        /* Модалка */
-        .modal-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
-            display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
-        }
-        .modal-overlay.open { display: flex; }
-        .modal {
-            background: #18181b; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px;
-            max-width: 620px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px;
-            position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-        }
-        .modal-close {
-            position: absolute; top: 14px; right: 14px; background: #27272a; border: none; color: #fff;
-            width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
-        }
-        .modal h2 { margin: 0 0 6px; font-size: 1.4rem; padding-right: 36px; }
-        .modal .modal-tag { display: inline-block; margin-bottom: 14px; }
-        .info-block { background: #09090b; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-        .info-block h4 { margin: 0 0 6px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent2); }
-        .info-block p, .info-block li { margin: 0; font-size: 0.94rem; line-height: 1.5; color: #e4e4e7; }
-        .info-block ul { margin: 0; padding-left: 18px; }
-        .info-block li { margin-bottom: 4px; }
-        .modal-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-        .btn-primary, .btn-secondary {
-            flex: 1; min-width: 140px; padding: 13px 16px; border-radius: 12px; font-weight: 700;
-            font-size: 0.95rem; text-align: center; text-decoration: none; cursor: pointer; border: none;
-        }
-        .btn-primary { background: var(--accent); color: #000; }
-        .btn-secondary { background: #27272a; color: #fff; border: 1px solid var(--border); }
-
-        .section-title { margin: 34px 0 14px; font-size: 1.35rem; display: flex; align-items: center; gap: 8px; }
-        .checklist { display: flex; flex-direction: column; gap: 10px; }
-        .check-item {
-            display: flex; align-items: center; gap: 12px; background: var(--card);
-            border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
-            cursor: pointer; transition: 0.2s;
-        }
-        .check-item.done { opacity: 0.55; }
-        .check-item.done .check-text { text-decoration: line-through; }
-        .check-box {
-            width: 24px; height: 24px; border-radius: 8px; border: 2px solid #52525b;
+        .list-item.done { opacity: 0.6; }
+        .list-item.done .li-title { text-decoration: line-through; }
+        .li-title { font-weight: 600; font-size: 0.95rem; }
+        .li-desc { font-size: 0.82rem; color: var(--muted); }
+        .check-circle {
+            width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border);
             display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-            font-weight: bold; color: #000; background: transparent; transition: 0.2s;
+            font-size: 0.8rem; color: #fff; font-weight: 900;
         }
-        .check-item.done .check-box { background: var(--green); border-color: var(--green); }
-        .check-text { font-size: 0.95rem; line-height: 1.35; }
+        .list-item.done .check-circle { background: var(--green); border-color: var(--green); }
 
-        .scam-box {
-            margin-top: 34px; background: rgba(239, 68, 68, 0.08);
-            border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 18px; padding: 20px;
+        /* Progress */
+        .progress-wrap { margin-bottom: 16px; }
+        .progress-bar { height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+
+        /* Contacts */
+        .contacts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+        .contact { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+        .contact b { display: block; font-size: 0.85rem; margin-bottom: 2px; }
+        .contact span { font-size: 0.9rem; color: var(--muted); }
+
+        /* Scam */
+        .scam { border-color: rgba(220, 38, 38, 0.3); }
+        .scam h2 { color: var(--red); }
+        .scam ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+        .scam li { margin-bottom: 6px; }
+
+        /* Modal */
+        .overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+            display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
         }
-        .scam-box h3 { margin: 0 0 10px; color: #fca5a5; display: flex; align-items: center; gap: 8px; }
-        .scam-box ul { margin: 0; padding-left: 20px; color: #fecaca; line-height: 1.55; font-size: 0.92rem; }
-
-        .ai-box {
-            margin-top: 30px; background: rgba(34, 211, 238, 0.08);
-            border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 18px; padding: 20px;
+        .overlay.open { display: flex; }
+        .modal {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+            max-width: 540px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 22px;
+            position: relative;
         }
-        .ai-box h3 { margin: 0 0 10px; color: #67e8f9; }
-        .ai-box p { color: #cffafe; font-size: 0.9rem; line-height: 1.5; margin: 0 0 12px; }
-
-        .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--muted); }
-        footer { text-align: center; margin-top: 40px; color: #52525b; font-size: 0.8rem; }
-        .hidden { display: none !important; }
+        .close { position: absolute; top: 14px; right: 14px; background: var(--surface-2); border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+        .modal h2 { margin: 0 0 10px; font-size: 1.25rem; padding-right: 30px; }
+        .m-block { margin-bottom: 12px; }
+        .m-block h4 { margin: 0 0 4px; font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+        .m-block p, .m-block li { margin: 0; font-size: 0.93rem; }
+        .m-block ul { padding-left: 18px; }
+        .doc-preview {
+            background: #fff; color: #000; padding: 16px; border-radius: 8px;
+            font-family: Georgia, serif; font-size: 0.9rem; white-space: pre-wrap;
+            border: 1px solid #cbd5e1; margin-top: 12px; display: none;
+        }
+        @media (max-width: 520px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <header>
-        <div class="badge">Гайд по взрослой жизни</div>
-        <h1>Всё, что нужно после 18</h1>
-        <p class="subtitle">ЖКХ, налоги, штрафы, документы, работа, жильё и газ — простым языком.</p>
-        <div class="age-switch">
-            <button class="age-btn" id="btn16" onclick="setAgeMode(16)">Мне 16</button>
-            <button class="age-btn active" id="btn18" onclick="setAgeMode(18)">Мне 18+</button>
-        </div>
-    </header>
-
-    <div class="progress-card">
-        <div class="progress-top">
-            <span>🚀 Твой прогресс взросления</span>
-            <span id="progress-text">0 из 12</span>
-        </div>
-        <div class="bar-bg"><div class="bar-fill" id="progress-bar"></div></div>
+<div class="wrap">
+    <div class="topbar">
+        <div class="brand">Взрослая жизнь</div>
+        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">🌙</button>
     </div>
 
-    <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Например: ЖКХ, налог, штраф, съем, газ..." oninput="renderCards()">
+    <div class="hero">
+        <h1>Что нужно знать после 16 и 18</h1>
+        <p>Коротко и по делу: документы, ЖКХ, налоги, работа и жильё.</p>
+        <div class="segmented">
+            <button class="seg-btn" id="seg16" onclick="setAge(16)">Мне 16</button>
+            <button class="seg-btn active" id="seg18" onclick="setAge(18)">Мне 18+</button>
+        </div>
     </div>
 
-    <div class="filters" id="filters"></div>
-    <div class="grid" id="cards-grid"></div>
+    <div class="tabs">
+        <button class="tab active" onclick="openTab('guide', this)">Гид</button>
+        <button class="tab" onclick="openTab('todo', this)">Дела и платежи</button>
+        <button class="tab" onclick="openTab('calc', this)">ЖКХ и заявления</button>
+        <button class="tab" onclick="openTab('help', this)">Помощь</button>
+    </div>
 
-    <!-- Калькулятор ЖКХ -->
-    <div class="panel" id="jkCalcPanel">
-        <h2>🧮 Калькулятор ЖКХ (ориентировочно)</h2>
-        <div class="panel-sub">Примерный расчёт. Точные суммы — в квитанции или ГИС ЖКХ.</div>
-        <div class="form-grid">
-            <div class="form-field">
-                <label>Площадь квартиры, м²</label>
-                <input type="number" id="calc-area" value="45" min="1">
-            </div>
-            <div class="form-field">
-                <label>Проживающих человек</label>
-                <input type="number" id="calc-people" value="2" min="1">
-            </div>
-            <div class="form-field">
-                <label>Электроэнергия, кВт·ч</label>
-                <input type="number" id="calc-electric" value="150" min="0">
-            </div>
-            <div class="form-field">
-                <label>Холодная + горячая вода, м³</label>
-                <input type="number" id="calc-water" value="6" min="0">
-            </div>
-            <div class="form-field">
-                <label>Тариф электричества, ₽/кВт·ч</label>
-                <input type="number" id="calc-tariff-electric" value="5.5" step="0.1">
-            </div>
-            <div class="form-field">
-                <label>Тариф воды, ₽/м³</label>
-                <input type="number" id="calc-tariff-water" value="45" step="0.1">
-            </div>
-            <div class="form-field">
-                <label>Содержание и ремонт, ₽/м²</label>
-                <input type="number" id="calc-tariff-maint" value="25" step="0.1">
-            </div>
-            <div class="form-field">
-                <label>Отопление, ₽/м² (в сезон)</label>
-                <input type="number" id="calc-tariff-heat" value="35" step="0.1">
-            </div>
+    <!-- ВКЛАДКА 1: ГИД -->
+    <div id="page-guide" class="page active">
+        <input type="text" class="search" id="search" placeholder="Поиск: ЖКХ, налог, паспорт, съём..." oninput="renderCards()">
+        <div class="pills" id="pills"></div>
+        <div class="grid" id="grid"></div>
+    </div>
+
+    <!-- ВКЛАДКА 2: ДЕЛА И ПЛАТЕЖИ -->
+    <div id="page-todo" class="page">
+        <div class="block">
+            <h2>Чек-лист</h2>
+            <div class="sub" id="progress-label">Выполнено 0 из 0</div>
+            <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>
+            <div class="list" id="checklist"></div>
         </div>
-        <div class="btn-row">
+
+        <div class="block" id="calendar-block">
+            <h2>Календарь платежей</h2>
+            <div class="sub">Отмечай оплаченное — статус сохраняется.</div>
+            <div class="list" id="calendar"></div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 3: ЖКХ И ЗАЯВЛЕНИЯ -->
+    <div id="page-calc" class="page">
+        <div class="block">
+            <h2>Калькулятор ЖКХ</h2>
+            <div class="sub">Примерный расчёт по средним тарифам.</div>
+            <div class="form-row">
+                <div class="field"><label>Площадь, м²</label><input type="number" id="c-area" value="45"></div>
+                <div class="field"><label>Человек</label><input type="number" id="c-people" value="2"></div>
+                <div class="field"><label>Электричество, кВт·ч</label><input type="number" id="c-elec" value="150"></div>
+                <div class="field"><label>Вода, м³</label><input type="number" id="c-water" value="6"></div>
+            </div>
+            <details>
+                <summary>Настроить тарифы вручную</summary>
+                <div class="form-row" style="margin-top:10px;">
+                    <div class="field"><label>Электричество, ₽/кВт·ч</label><input type="number" id="t-elec" value="5.5" step="0.1"></div>
+                    <div class="field"><label>Вода, ₽/м³</label><input type="number" id="t-water" value="45" step="0.1"></div>
+                    <div class="field"><label>Содержание, ₽/м²</label><input type="number" id="t-maint" value="25" step="0.1"></div>
+                    <div class="field"><label>Отопление, ₽/м²</label><input type="number" id="t-heat" value="35" step="0.1"></div>
+                </div>
+            </details>
             <button class="btn" onclick="calcJkh()">Рассчитать</button>
+            <div class="result-box" id="jkh-result"></div>
         </div>
-        <div class="calc-result" id="calc-result" style="display:none;"></div>
+
+        <div class="block">
+            <h2>Заявление на перерасчёт ЖКХ</h2>
+            <div class="sub">Заполни и скопируй текст в УК или ГИС ЖКХ.</div>
+            <div class="form-row">
+                <div class="field"><label>ФИО</label><input id="a-fio" placeholder="Иванов Иван"></div>
+                <div class="field"><label>Адрес</label><input id="a-addr" placeholder="Город, улица, дом, кв."></div>
+                <div class="field"><label>Период</label><input id="a-period" placeholder="с 01.01 по 10.01"></div>
+                <div class="field"><label>Причина</label>
+                    <select id="a-reason">
+                        <option>Временное отсутствие</option>
+                        <option>Некачественная услуга</option>
+                        <option>Ошибка в квитанции</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn" onclick="makeApp()">Сгенерировать</button>
+            <div class="doc-preview" id="app-preview"></div>
+            <button class="btn secondary small" id="app-copy" style="display:none;margin-top:10px;" onclick="copyApp()">Скопировать текст</button>
+        </div>
     </div>
 
-    <!-- Регион и контакты -->
-    <div class="panel">
-        <h2>📍 Твой регион</h2>
-        <div class="panel-sub">Выбери город — подставятся местные контакты. Уточняй на официальных сайтах.</div>
-        <div class="form-field">
-            <label>Город</label>
-            <select id="city-select" onchange="updateContacts()">
-                <option value="moscow">Москва</option>
-                <option value="spb">Санкт-Петербург</option>
-                <option value="kazan">Казань</option>
-                <option value="cheboksary" selected>Чебоксары</option>
-                <option value="ekb">Екатеринбург</option>
-            </select>
-        </div>
-        <div class="contacts-box" id="contacts-box"></div>
-    </div>
-
-    <!-- Генератор заявления -->
-    <div class="panel">
-        <h2>📝 Заявление на перерасчёт ЖКХ</h2>
-        <div class="panel-sub">Если ты уезжал или услуги не оказывались. Сгенерируй текст и отправь в УК / ГИС ЖКХ.</div>
-        <div class="form-grid">
-            <div class="form-field">
-                <label>ФИО</label>
-                <input type="text" id="app-fio" placeholder="Иванов Иван Иванович">
-            </div>
-            <div class="form-field">
-                <label>Адрес</label>
-                <input type="text" id="app-address" placeholder="г. Чебоксары, ул. ...">
-            </div>
-            <div class="form-field">
-                <label>Период перерасчёта</label>
-                <input type="text" id="app-period" placeholder="с 01.01.2025 по 10.01.2025">
-            </div>
-            <div class="form-field">
-                <label>Причина</label>
-                <select id="app-reason">
-                    <option value="временное отсутствие">Временное отсутствие</option>
-                    <option value="некачественная услуга">Некачественная услуга</option>
-                    <option value="ошибка в квитанции">Ошибка в квитанции</option>
+    <!-- ВКЛАДКА 4: ПОМОЩЬ -->
+    <div id="page-help" class="page">
+        <div class="block">
+            <h2>Контакты по городу</h2>
+            <div class="sub">Выбери город — покажем основные службы.</div>
+            <div class="field">
+                <select id="city" onchange="renderContacts()">
+                    <option value="moscow">Москва</option>
+                    <option value="spb">Санкт-Петербург</option>
+                    <option value="kazan">Казань</option>
+                    <option value="cheboksary" selected>Чебоксары</option>
+                    <option value="ekb">Екатеринбург</option>
                 </select>
             </div>
+            <div class="contacts-grid" id="contacts"></div>
         </div>
-        <div class="btn-row">
-            <button class="btn" onclick="generateApplication()">Сгенерировать заявление</button>
+
+        <div class="block scam">
+            <h2>Как не попасть на мошенников</h2>
+            <ul>
+                <li>Госуслуги, банк, ФНС и ЖКХ никогда не просят перевести деньги на «безопасный счёт».</li>
+                <li>Коды из СМС нельзя называть никому.</li>
+                <li>Долги проверяй только в Госуслугах, ГИС ЖКХ или банковском приложении.</li>
+                <li>Газовое оборудование обслуживает только специализированная организация по договору.</li>
+            </ul>
         </div>
-        <div class="doc-output" id="app-output"></div>
-        <div class="btn-row" id="app-copy-row" style="display:none;">
-            <button class="btn secondary small" onclick="copyApplication()">📋 Скопировать текст</button>
+
+        <div class="block">
+            <h2>Поиск по официальным сайтам</h2>
+            <div class="sub">ИИ может ошибаться в законах. Лучше сразу искать на госресурсах.</div>
+            <button class="btn secondary" onclick="officialSearch()">Найти в Яндексе по госсайтам</button>
         </div>
     </div>
-
-    <!-- Календарь -->
-    <div class="panel">
-        <h2>📅 Календарь платежей</h2>
-        <div class="panel-sub">Отмечай выполненные пункты — сохраняются в браузере.</div>
-        <div class="cal-list" id="cal-list"></div>
-    </div>
-
-    <h2 class="section-title">✅ Чек-лист</h2>
-    <div class="checklist" id="checklist"></div>
-
-    <!-- ИИ-помощник -->
-    <div class="ai-box">
-        <h3>🤖 ИИ-помощник (осторожно)</h3>
-        <p>ИИ может ошибаться в законах и суммах. Используй его для черновиков и идей, а <b>всегда проверяй на Госуслугах, ФНС и в ГИС ЖКХ</b>.</p>
-        <button class="btn secondary" onclick="askAI()">Спросить ИИ про мой вопрос</button>
-    </div>
-
-    <div class="scam-box">
-        <h3>🚨 Антискам</h3>
-        <ul>
-            <li><b>Госуслуги, ФНС, ГИБДД, ЖКХ</b> никогда не просят перевести деньги на «безопасный счет».</li>
-            <li><b>Коды из СМС</b> нельзя называть даже «сотруднику банка».</li>
-            <li><b>Микрозаймы под 292%</b> — ловушка.</li>
-            <li><b>Ссылки из СМС</b> про долги — проверяй только через Госуслуги.</li>
-            <li><b>Газовое оборудование</b> — только специализированная организация, не частники.</li>
-        </ul>
-    </div>
-
-    <footer>Хаб 18+ • Данные сохраняются только в твоем браузере.</footer>
 </div>
 
-<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
-    <div class="modal" id="modal-content" onclick="event.stopPropagation()"></div>
+<!-- Модалка -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+    <div class="modal" id="modal" onclick="event.stopPropagation()"></div>
 </div>
 
 <script>
-    const CATEGORIES = [
+    const CATS = [
         { id: 'all', label: 'Все' },
-        { id: 'docs', label: '📄 Документы' },
-        { id: 'utilities', label: '🏠 ЖКХ' },
-        { id: 'housing', label: '🔑 Жильё / Съём' },
-        { id: 'taxes', label: '🧾 Налоги' },
-        { id: 'fines', label: '🚔 Штрафы' },
-        { id: 'work', label: '💼 Работа' },
-        { id: 'money', label: '💳 Финансы' },
-        { id: 'health', label: '🩺 Здоровье' },
-        { id: 'army', label: '🎓 Учеба / Армия' },
-        { id: 'teen', label: '🧒 Мне 16' }
+        { id: 'docs', label: 'Документы' },
+        { id: 'home', label: 'ЖКХ и жильё' },
+        { id: 'money', label: 'Деньги и налоги' },
+        { id: 'work', label: 'Работа и учёба' },
+        { id: 'health', label: 'Здоровье и армия' }
     ];
 
     const ITEMS = [
-        {
-            id: 'gosuslugi', cat: 'docs', icon: '🪪', minAge: 14,
-            title: 'Госуслуги — твой главный аккаунт',
-            short: 'Через него делается 90% всего: паспорт, налоги, штрафы, ОМС, справки.',
-            deadline: 'Сделай сразу', isUrgent: true,
-            what: 'Единый портал госуслуг РФ. Подтвержденная учетка = доступ к сервисам без очередей.',
-            where: 'gosuslugi.ru или приложение «Госуслуги».',
-            extra: [
-                'Проверь, что учетка подтверждена и привязана к СНИЛС.',
-                'Включи двухфакторку.',
-                'Проверяй раздел «Уведомления» и «Долги».'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Открыть Госуслуги'
-        },
-        {
-            id: 'snils_inn', cat: 'docs', icon: '🔢', minAge: 14,
-            title: 'СНИЛС и ИНН',
-            short: 'СНИЛС — страховой номер. ИНН — налоговый. Нужны для работы и налогов.',
-            deadline: 'Если нет — оформи', isUrgent: false,
-            what: 'СНИЛС присваивается один раз. ИНН нужен для налогов, вычетов, самозанятости.',
-            where: 'СНИЛС обычно уже есть. ИНН — в личном кабинете ФНС или на Госуслугах.',
-            extra: [
-                'Номера есть в электронных документах на Госуслугах.',
-                'После смены паспорта проверь данные в ЛК ФНС.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Проверить на Госуслугах'
-        },
-        {
-            id: 'passport14', cat: 'teen', icon: '🪪', minAge: 14, maxAge: 17,
-            title: 'Паспорт в 14 лет',
-            short: 'Первый паспорт оформляется в 14 лет. Без него нельзя сдать экзамены и устроиться на работу.',
-            deadline: 'В 14 лет', isUrgent: true,
-            what: 'Паспорт гражданина РФ — основной документ. В 14 лет его получают впервые, потом меняют в 20 и 45.',
-            where: 'МФЦ или Госуслуги (подача заявления). Госпошлина 2000 ₽ (может быть скидка при оплате онлайн).',
-            extra: [
-                'Нужны: свидетельство о рождении, фото, заявление.',
-                'Паспорт нужен для ЕГЭ/ОГЭ, поступления, банковской карты.',
-                'После получения паспорта оформи СНИЛС/ИНН, если ещё нет.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Оформить паспорт'
-        },
-        {
-            id: 'bankcard14', cat: 'money', icon: '💳', minAge: 14,
-            title: 'Банковская карта с 14 лет',
-            short: 'С 14 лет можно открыть карту в банке (с согласия родителей). Удобно для стипендии и подработок.',
-            deadline: 'Когда понадобится', isUrgent: false,
-            what: 'Дебетовая карта для подростков. Обычно оформляется в банке с согласия родителя.',
-            where: 'Сбербанк, Т-Банк, Альфа-Банк и др. — детские/подростковые карты.',
-            extra: [
-                'Не сообщай коды из СМС никому.',
-                'Проверяй, нет ли платы за обслуживание.',
-                'Родители могут видеть операции по детской карте.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Подробнее'
-        },
-        {
-            id: 'rights16', cat: 'teen', icon: '🚲', minAge: 16,
-            title: 'Права и ответственность с 16 лет',
-            short: 'С 16 лет можно работать, но есть ограничения. Уголовная ответственность — с 16 (по некоторым статьям с 14).',
-            deadline: 'С 16 лет', isUrgent: false,
-            what: 'С 16 лет ты можешь работать (с ограничениями по времени), но также несёшь уголовную и административную ответственность.',
-            where: 'Работа — через трудовой договор. Права и обязанности — Гражданский кодекс, Трудовой кодекс.',
-            extra: [
-                'Работа с 16 лет: не более 35 часов в неделю, если совмещаешь с учёбой — меньше.',
-                'Нельзя работать на вредных производствах.',
-                'С 14 лет можно работать с согласия родителей.'
-            ],
-            link: 'https://онлайнинспекция.рф', linkText: 'Проверить права'
-        },
-        {
-            id: 'army16', cat: 'army', icon: '🎖️', minAge: 16,
-            title: 'Воинский учёт и отсрочка (с 16–17 лет)',
-            short: 'Первоначальная постановка на воинский учёт — в 17 лет. Отсрочка — при очной учёбе.',
-            deadline: 'С 17 лет', isUrgent: true,
-            what: 'Юноши в 17 лет проходят первоначальную постановку на воинский учёт. При поступлении в колледж/вуз есть отсрочка.',
-            where: 'Военкомат, Госуслуги (раздел «Воинский учёт»).',
-            extra: [
-                'При поступлении в колледж/вуз оформи отсрочку.',
-                'Повестки могут приходить в электронном виде.',
-                'Не игнорируй повестки — это административная ответственность.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Воинский учёт'
-        },
-        {
-            id: 'zhkh', cat: 'utilities', icon: '🏠', minAge: 18,
-            title: 'ЖКХ: квартплата и счетчики',
-            short: 'Что такое квитанция, когда передавать счетчики и как платить без комиссий.',
-            deadline: 'Показания: до 25–26 числа', isUrgent: true,
-            what: 'Ежемесячная плата за квартиру: отопление, вода, свет, содержание дома, капремонт.',
-            where: 'ГИС ЖКХ (dom.gosuslugi.ru), приложение банка, ЛК УК.',
-            extra: [
-                'Показания счетчиков — до 25–26 числа.',
-                'Не плати по QR из подозрительных бумажек.',
-                'С 18 лет долги могут перейти на тебя, если ты собственник/наниматель.'
-            ],
-            link: 'https://dom.gosuslugi.ru', linkText: 'ГИС ЖКХ'
-        },
-        {
-            id: 'gas', cat: 'utilities', icon: '🔥', minAge: 18,
-            title: 'Газовое оборудование',
-            short: 'Договор на ТО газовой плиты/колонки обязателен. Проверки раз в год.',
-            deadline: 'Договор уже должен быть', isUrgent: true,
-            what: 'Внутридомовое газовое оборудование требует регулярного обслуживания. Нужен договор со специализированной организацией.',
-            where: 'Управляющая компания / газовая служба (райгаз).',
-            extra: [
-                'Проверка раз в год: тяга, герметичность, автоматика.',
-                'Нельзя самовольно переносить плиту, менять шланги.',
-                'При запахе газа: не включай свет, открой окна, перекрой кран, звони 04/104.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Узнать про ТО газа'
-        },
-        {
-            id: 'kapremont', cat: 'utilities', icon: '🧱', minAge: 18,
-            title: 'Капремонт: что это за строчка',
-            short: 'Обязательный взнос на будущий капремонт дома. Входит в квитанцию.',
-            deadline: 'Ежемесячно', isUrgent: false,
-            what: 'Деньги идут в региональный фонд или на спецсчет дома.',
-            where: 'Включено в квитанцию. Проверить — ГИС ЖКХ.',
-            extra: [
-                'Взнос обязателен для собственников.',
-                'Если квартира съемная — обычно платит собственник.'
-            ],
-            link: 'https://dom.gosuslugi.ru', linkText: 'Проверить в ГИС ЖКХ'
-        },
-        {
-            id: 'rent', cat: 'housing', icon: '🔑', minAge: 18,
-            title: 'Первый съем жилья',
-            short: 'Договор аренды, депозит, проверка собственника, что нельзя подписывать.',
-            deadline: 'Перед заселением', isUrgent: true,
-            what: 'Аренда квартиры/комнаты. Главное — письменный договор и проверка собственника.',
-            where: 'Авито/ЦИАН, риелторы, знакомые.',
-            extra: [
-                'Проверь паспорт собственника и выписку ЕГРН.',
-                'Депозит обычно = 1 месяц. Пропиши условия возврата и опись имущества.',
-                'Сфотографируй квартиру и счетчики при заселении.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Проверить недвижимость'
-        },
-        {
-            id: 'pereezd', cat: 'housing', icon: '🚚', minAge: 18,
-            title: 'Смена адреса и данные',
-            short: 'При переезде обнови адрес в Госуслугах, военкомате, банке, поликлинике.',
-            deadline: 'В течение 7–14 дней', isUrgent: false,
-            what: 'От адреса зависит прикрепление к поликлинике, воинский учет, доставка штрафов и налоговых уведомлений.',
-            where: 'Госуслуги, военкомат, банк, МФЦ.',
-            extra: [
-                'Можно прикрепиться к поликлинике по временной регистрации.',
-                'Для воинского учета смена адреса — обязанность уведомить военкомат.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Обновить данные'
-        },
-        {
-            id: 'nalogi', cat: 'taxes', icon: '🧾', minAge: 18,
-            title: 'Налоги физлица',
-            short: 'Налог на вклады, транспорт, имущество. Проверять раз в год, оплачивать до 1 декабря.',
-            deadline: 'До 1 декабря', isUrgent: true,
-            what: 'Физлица платят налог на имущество, землю, транспорт и проценты по крупным вкладам.',
-            where: 'ЛК ФНС (lkfl.nalog.ru) или Госуслуги.',
-            extra: [
-                'Уведомление формируется осенью, оплатить до 1 декабря.',
-                'Если не платить — пени, потом приставы.'
-            ],
-            link: 'https://lkfl.nalog.ru', linkText: 'Личный кабинет ФНС'
-        },
-        {
-            id: 'samozanyat', cat: 'work', icon: '🧑‍💻', minAge: 18,
-            title: 'Самозанятость (НПД)',
-            short: 'Легально работать на себя: 4% с физлиц и 6% с юрлиц, без отчетов и взносов.',
-            deadline: 'Когда начнешь подрабатывать', isUrgent: false,
-            what: 'Спецрежим для тех, кто оказывает услуги, сдает жилье или продает свое.',
-            where: 'Приложение «Мой налог» или lknpd.nalog.ru.',
-            extra: [
-                'Лимит — 2,4 млн ₽ в год.',
-                'Взносы в ПФР/ОМС не обязательны, но тогда не будет стажа.'
-            ],
-            link: 'https://lknpd.nalog.ru', linkText: 'Мой налог'
-        },
-        {
-            id: 'trud_dogovor', cat: 'work', icon: '📝', minAge: 16,
-            title: 'Трудовой договор и первая работа',
-            short: 'Обязательно читай договор до подписи. Зарплата, график, испытательный срок.',
-            deadline: 'Перед выходом на работу', isUrgent: false,
-            what: 'Официальный документ между тобой и работодателем.',
-            where: 'Один экземпляр обязан остаться у тебя. ЭТК ведется автоматически.',
-            extra: [
-                'Испытательный срок для первого трудоустройства — не более 3 месяцев.',
-                'Если не отдают экземпляр договора — красный флаг.',
-                'С 16 лет работать можно, с 18 — без ограничений.'
-            ],
-            link: 'https://онлайнинспекция.рф', linkText: 'Проверить права'
-        },
-        {
-            id: 'fines', cat: 'fines', icon: '🚔', minAge: 18,
-            title: 'Штрафы ГИБДД и скидка 50%',
-            short: 'Проверяй на Госуслугах. Большинство штрафов можно оплатить вполовину в первые 20 дней.',
-            deadline: '20 дней на скидку', isUrgent: true,
-            what: 'Административные штрафы за нарушение ПДД.',
-            where: 'Госуслуги (раздел Штрафы) или приложение ГИБДД.',
-            extra: [
-                'Скидка не действует на повторные и грубые нарушения.',
-                'Не оплачивай по ссылкам из СМС.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Проверить штрафы'
-        },
-        {
-            id: 'oms', cat: 'health', icon: '🩺', minAge: 14,
-            title: 'Полис ОМС и поликлиника',
-            short: 'Бесплатная медицина по полису. Нужно прикрепиться к поликлинике.',
-            deadline: 'При переезде / первом обращении', isUrgent: false,
-            what: 'ОМС дает право на бесплатную медицинскую помощь. Полис цифровой.',
-            where: 'Госуслуги (Здоровье), приложение «Мой полис ОМС».',
-            extra: [
-                'Прикрепиться к поликлинике можно онлайн.',
-                'Скорая работает по ОМС даже без прикрепления.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Здоровье на Госуслугах'
-        },
-        {
-            id: 'bank_credits', cat: 'money', icon: '💳', minAge: 18,
-            title: 'Банки, кредиты и кредитная история',
-            short: 'Кредитная карта — не бесплатные деньги. Проверяй кредитную историю бесплатно.',
-            deadline: 'Перед любым кредитом', isUrgent: false,
-            what: 'Любой кредит/рассрочка/кредитка влияют на кредитную историю.',
-            where: 'Госуслуги → Налоги и финансы → Кредитная история.',
-            extra: [
-                'Льготный период действует только при полном погашении.',
-                'Не давай доступ к Госуслугам посторонним.',
-                'МФО — крайне высокие проценты.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Проверить кредитную историю'
-        },
-        {
-            id: 'voinskiy', cat: 'army', icon: '🎖️', minAge: 18,
-            title: 'Воинский учет (для парней)',
-            short: 'После 18 нужно понимать статус воинского учета: военкомат, отсрочка, электронная повестка.',
-            deadline: 'После 18 / при смене данных', isUrgent: true,
-            what: 'Граждане мужского пола обязаны состоять на воинском учете.',
-            where: 'Военкомат, Госуслуги (Воинский учет).',
-            extra: [
-                'При поступлении в колледж/вуз оформи отсрочку.',
-                'Электронные повестки имеют силу.'
-            ],
-            link: 'https://www.gosuslugi.ru', linkText: 'Воинский учет'
-        }
+        { id: 'gos', cat: 'docs', icon: '🪪', min: 14, title: 'Госуслуги', short: 'Главный аккаунт для документов, налогов, штрафов и записей.', deadline: 'Сразу', urgent: true,
+          what: 'Подтверждённая учётная запись открывает доступ ко всем госуслугам онлайн.',
+          where: 'gosuslugi.ru или приложение «Госуслуги».',
+          tips: ['Подтверди аккаунт через МФЦ или банк.', 'Включи двухфакторную защиту.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Открыть Госуслуги' },
+        { id: 'snils', cat: 'docs', icon: '🔢', min: 14, title: 'СНИЛС и ИНН', short: 'Номера для работы, налогов и медицины. Обычно уже есть.', deadline: 'Проверить', urgent: false,
+          what: 'СНИЛС присваивается один раз. ИНН нужен для налогов и самозанятости.',
+          where: 'Электронные документы на Госуслугах или сайт ФНС.',
+          tips: ['После смены паспорта проверь данные в ЛК ФНС.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Проверить' },
+        { id: 'pass14', cat: 'docs', icon: '🪪', min: 14, max: 17, title: 'Паспорт в 14 лет', short: 'Первый паспорт нужен для экзаменов, работы и карты.', deadline: 'В 14 лет', urgent: true,
+          what: 'Основной документ гражданина РФ. Меняется в 20 и 45 лет.',
+          where: 'МФЦ или Госуслуги.',
+          tips: ['Нужны свидетельство о рождении и фото.', 'Госпошлина 2000 ₽.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Оформить' },
+        { id: 'card14', cat: 'money', icon: '💳', min: 14, title: 'Карта с 14 лет', short: 'Дебетовая карта для стипендии и подработок с согласия родителей.', deadline: 'По желанию', urgent: false,
+          what: 'Подростковая банковская карта. Родители видят операции.',
+          where: 'Любой крупный банк.',
+          tips: ['Никому не говори коды из СМС.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Подробнее' },
+        { id: 'rights16', cat: 'work', icon: '🧑‍💻', min: 16, title: 'Работа с 16 лет', short: 'Можно официально работать, но есть ограничения по часам.', deadline: 'С 16 лет', urgent: false,
+          what: 'С 16 лет можно заключать трудовой договор. До 18 — сокращённая рабочая неделя.',
+          where: 'Работа по трудовому договору.',
+          tips: ['Не отдают копию договора — красный флаг.'],
+          link: 'https://онлайнинспекция.рф', linkText: 'Проверить права' },
+        { id: 'army17', cat: 'health', icon: '🎖️', min: 16, title: 'Воинский учёт', short: 'Первоначальная постановка в 17 лет, отсрочка при очной учёбе.', deadline: 'С 17 лет', urgent: true,
+          what: 'Юноши встают на воинский учёт. Студентам очной формы дают отсрочку.',
+          where: 'Военкомат или Госуслуги.',
+          tips: ['При поступлении сразу оформи отсрочку.', 'Проверяй электронные повестки.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Воинский учёт' },
+        { id: 'zhkh', cat: 'home', icon: '🏠', min: 18, title: 'ЖКХ и счётчики', short: 'Квартплата, передача показаний до 25–26 числа.', deadline: 'До 10 / 25 числа', urgent: true,
+          what: 'Оплата воды, света, отопления, содержания дома и капремонта.',
+          where: 'ГИС ЖКХ, банк или ЛК управляющей компании.',
+          tips: ['Передавай показания до 25–26 числа.', 'Не плати по QR из подозрительных листовок.'],
+          link: 'https://dom.gosuslugi.ru', linkText: 'ГИС ЖКХ' },
+        { id: 'gas', cat: 'home', icon: '🔥', min: 18, title: 'Газовое оборудование', short: 'Нужен договор на обслуживание плиты/колонки.', deadline: 'Раз в год', urgent: true,
+          what: 'Газовое оборудование требует регулярной проверки специалистами.',
+          where: 'Газовая служба / УК.',
+          tips: ['При запахе газа: открой окна, перекрой кран, звони 04/104.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Подробнее' },
+        { id: 'rent', cat: 'home', icon: '🔑', min: 18, title: 'Съём жилья', short: 'Письменный договор, проверка собственника и депозит.', deadline: 'До заселения', urgent: true,
+          what: 'Аренда квартиры. Нужен договор и проверка паспорта/ЕГРН собственника.',
+          where: 'Договор составляется в двух экземплярах.',
+          tips: ['Сфотографируй квартиру и счётчики при заселении.', 'Пропиши, кто платит ЖКХ.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Проверить' },
+        { id: 'nalog', cat: 'money', icon: '🧾', min: 18, title: 'Налоги физлица', short: 'Транспорт, имущество, вклады — оплатить до 1 декабря.', deadline: 'До 1 декабря', urgent: true,
+          what: 'Ежегодные налоги на имущество, машину и крупные вклады.',
+          where: 'Личный кабинет ФНС или Госуслуги.',
+          tips: ['Если не платить — пени и приставы.'],
+          link: 'https://lkfl.nalog.ru', linkText: 'ЛК ФНС' },
+        { id: 'self', cat: 'work', icon: '💼', min: 18, title: 'Самозанятость', short: '4% с физлиц, 6% с юрлиц, чеки в приложении.', deadline: 'Если работаешь на себя', urgent: false,
+          what: 'Режим для подработок и услуг без отчётности.',
+          where: 'Приложение «Мой налог».',
+          tips: ['Лимит 2,4 млн ₽ в год.'],
+          link: 'https://lknpd.nalog.ru', linkText: 'Мой налог' },
+       {
+    id: 'fines', cat: 'money', icon: '🚔', min: 18,
+    title: 'Штрафы и скидка 25%',
+    short: 'Проверяй на Госуслугах. Скидка 25% действует 30 дней со дня постановления.',
+    deadline: '30 дней', urgent: true,
+    what: 'Штрафы ГИБДД и других ведомств. С 01.01.2025 скидка составляет 25% (оплата 75% суммы).',
+    where: 'Госуслуги → Штрафы.',
+    tips: [
+        'Скидка не действует на пьяное вождение, повторные нарушения и грубые статьи.',
+        'Льготный срок — 30 дней с даты вынесения постановления.'
+    ],
+    link: 'https://www.gosuslugi.ru', linkText: 'Проверить штрафы'
+}
+        { id: 'oms', cat: 'health', icon: '🩺', min: 14, title: 'Полис ОМС', short: 'Бесплатная медицина, прикрепление к поликлинике.', deadline: 'При переезде', urgent: false,
+          what: 'Полис даёт право на бесплатную помощь.',
+          where: 'Госуслуги → Здоровье.',
+          tips: ['Прикрепиться к поликлинике можно онлайн.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Здоровье' },
+        { id: 'credits', cat: 'money', icon: '🏦', min: 18, title: 'Кредиты и история', short: 'Кредитка — не бесплатные деньги. Проверяй свою историю.', deadline: 'Перед кредитом', urgent: false,
+          what: 'Кредиты и рассрочки влияют на кредитную историю.',
+          where: 'Госуслуги → Кредитная история.',
+          tips: ['Микрозаймы — крайне высокие проценты.'],
+          link: 'https://www.gosuslugi.ru', linkText: 'Проверить' }
     ];
 
-    const CHECKLIST_18 = [
-        { id: 'c1', text: 'Подтвердить учетную запись на Госуслугах' },
-        { id: 'c2', text: 'Проверить/сохранить СНИЛС и ИНН' },
-        { id: 'c3', text: 'Проверить штрафы и налоги в Госуслугах/ФНС' },
-        { id: 'c4', text: 'Узнать, кто платит ЖКХ по твоему адресу, и как передавать счетчики' },
-        { id: 'c5', text: 'Проверить полис ОМС и прикрепление к поликлинике' },
-        { id: 'c6', text: 'Оформить самозанятость, если работаешь на себя' },
-        { id: 'c7', text: 'Парням: проверить статус воинского учета и отсрочку' },
-        { id: 'c8', text: 'Завести отдельную банковскую карту для повседневных трат' },
-        { id: 'c9', text: 'Проверить кредитную историю (на предмет мошеннических кредитов)' },
-        { id: 'c10', text: 'Узнать про договор на обслуживание газового оборудования' },
-        { id: 'c11', text: 'Если снимаешь жилье — проверить договор и собственника' },
-        { id: 'c12', text: 'Сохранить этот сайт на экран «Домой»' }
+    const CHECKS_18 = [
+        'Подтвердить Госуслуги',
+        'Проверить СНИЛС и ИНН',
+        'Проверить штрафы и налоги',
+        'Узнать, как передавать счётчики ЖКХ',
+        'Проверить полис ОМС',
+        'Проверить кредитную историю',
+        'Узнать про договор на газ',
+        'Сохранить сайт на главный экран'
     ];
 
-    const CHECKLIST_16 = [
-        { id: 't1', text: 'Получить паспорт в 14 лет' },
-        { id: 't2', text: 'Проверить СНИЛС и оформить ИНН' },
-        { id: 't3', text: 'Подтвердить учетную запись на Госуслугах' },
-        { id: 't4', text: 'Узнать про банковскую карту с 14 лет' },
-        { id: 't5', text: 'Парням: узнать про воинский учет и отсрочку' },
-        { id: 't6', text: 'Проверить полис ОМС' },
-        { id: 't7', text: 'Узнать, какие права и обязанности появляются с 16 лет' },
-        { id: 't8', text: 'Сохранить этот сайт на экран «Домой»' }
+    const CHECKS_16 = [
+        'Получить паспорт в 14 лет',
+        'Проверить СНИЛС и ИНН',
+        'Подтвердить Госуслуги',
+        'Узнать про карту с 14 лет',
+        'Узнать про воинский учёт и отсрочку',
+        'Проверить полис ОМС',
+        'Сохранить сайт на главный экран'
     ];
 
     const CALENDAR = [
-        { id: 'cal1', title: 'Оплатить ЖКХ', date: 'до 10 числа каждого месяца', desc: 'Квитанция за прошлый месяц' },
-        { id: 'cal2', title: 'Передать показания счетчиков', date: 'до 25–26 числа', desc: 'Вода, электричество' },
-        { id: 'cal3', title: 'Платеж по кредиту/кредитке', date: 'по графику', desc: 'Проверь минимальный платеж' },
-        { id: 'cal4', title: 'Оплатить штрафы со скидкой 50%', date: 'в первые 20 дней', desc: 'Только для части штрафов' },
-        { id: 'cal5', title: 'Налоги физлица', date: 'до 1 декабря', desc: 'Транспорт, имущество, вклады' },
-        { id: 'cal6', title: 'Проверка газового оборудования', date: 'раз в год', desc: 'По договору с газовой службой' },
-        { id: 'cal7', title: 'Поверка счетчиков', date: 'раз в 6 лет (вода)', desc: 'Срок указан в паспорте счетчика' }
+        { id: 'k1', title: 'Оплатить ЖКХ', desc: 'до 10 числа каждого месяца' },
+        { id: 'k2', title: 'Передать показания счётчиков', desc: 'до 25–26 числа' },
+        { id: 'k3', title: 'Штрафы со скидкой', desc: 'в первые 20 дней' },
+        { id: 'k4', title: 'Налоги физлица', desc: 'до 1 декабря' },
+        { id: 'k5', title: 'Проверка газового оборудования', desc: 'раз в год' }
     ];
 
     const CONTACTS = {
-        moscow: [
-            { title: 'МФЦ «Мои документы»', val: 'Горячая линия: 8 (495) 777-77-77' },
-            { title: 'Аварийная ЖКХ', val: 'Единая служба: 8 (495) 539-53-53' },
-            { title: 'Газовая служба', val: 'АО «Мосгаз»: 04 (с мобильного 104)' }
-        ],
-        spb: [
-            { title: 'МФЦ', val: '8 (812) 573-90-00' },
-            { title: 'Аварийная ЖКХ', val: '004 / 8 (812) 576-06-06' },
-            { title: 'Газовая служба', val: '04 / 104' }
-        ],
-        kazan: [
-            { title: 'МФЦ', val: '8 (843) 233-22-22' },
-            { title: 'Аварийная ЖКХ', val: '8 (843) 231-20-00' },
-            { title: 'Газовая служба', val: '04 / 104' }
-        ],
-        cheboksary: [
-            { title: 'МФЦ', val: '8 (8352) 56-00-56' },
-            { title: 'Аварийная ЖКХ', val: '8 (8352) 56-25-25' },
-            { title: 'Газовая служба', val: '04 / 104' }
-        ],
-        ekb: [
-            { title: 'МФЦ', val: '8 (343) 311-00-00' },
-            { title: 'Аварийная ЖКХ', val: '8 (343) 269-77-77' },
-            { title: 'Газовая служба', val: '04 / 104' }
-        ]
+        moscow: [['МФЦ', '8 (495) 777-77-77'], ['Аварийная ЖКХ', '8 (495) 539-53-53'], ['Газ', '04 / 104']],
+        spb: [['МФЦ', '8 (812) 573-90-00'], ['Аварийная ЖКХ', '004'], ['Газ', '04 / 104']],
+        kazan: [['МФЦ', '8 (843) 233-22-22'], ['Аварийная ЖКХ', '8 (843) 231-20-00'], ['Газ', '04 / 104']],
+        cheboksary: [['МФЦ', '8 (8352) 56-00-56'], ['Аварийная ЖКХ', '8 (8352) 56-25-25'], ['Газ', '04 / 104']],
+        ekb: [['МФЦ', '8 (343) 311-00-00'], ['Аварийная ЖКХ', '8 (343) 269-77-77'], ['Газ', '04 / 104']]
     };
 
-    let currentCat = 'all';
-    let ageMode = 18;
-    let doneChecks = JSON.parse(localStorage.getItem('adult_checklist')) || [];
-    let doneCalendar = JSON.parse(localStorage.getItem('adult_calendar')) || [];
+    let age = 18;
+    let cat = 'all';
+    let doneChecks = JSON.parse(localStorage.getItem('chk')) || [];
+    let doneCal = JSON.parse(localStorage.getItem('cal')) || [];
 
-    function setAgeMode(mode) {
-        ageMode = mode;
-        document.getElementById('btn16').classList.toggle('active', mode === 16);
-        document.getElementById('btn18').classList.toggle('active', mode === 18);
-        renderFilters();
-        renderCards();
-        renderChecklist();
-        document.getElementById('jkCalcPanel').style.display = mode === 18 ? 'block' : 'none';
-        document.querySelectorAll('.panel').forEach(p => {
-            if (p.id === 'jkCalcPanel') return;
-            p.style.display = mode === 18 ? 'block' : 'none';
-        });
-        document.querySelector('.ai-box').style.display = mode === 18 ? 'block' : 'none';
-        document.querySelector('.scam-box').style.display = mode === 18 ? 'block' : 'none';
+    // Тема
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('theme-btn').textContent = '☀️';
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('dark');
+        const dark = document.body.classList.contains('dark');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+        document.getElementById('theme-btn').textContent = dark ? '☀️' : '🌙';
     }
 
-    function getChecklist() { return ageMode === 16 ? CHECKLIST_16 : CHECKLIST_18; }
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + id).classList.add('active');
+    }
 
-    function renderFilters() {
-        const box = document.getElementById('filters');
+    function setAge(a) {
+        age = a;
+        document.getElementById('seg16').classList.toggle('active', a === 16);
+        document.getElementById('seg18').classList.toggle('active', a === 18);
+        document.getElementById('calendar-block').style.display = a === 18 ? 'block' : 'none';
+        renderPills();
+        renderCards();
+        renderChecklist();
+    }
+
+    function renderPills() {
+        const box = document.getElementById('pills');
         box.innerHTML = '';
-        CATEGORIES.forEach(cat => {
-            if (ageMode === 16 && cat.id !== 'all' && cat.id !== 'teen' && cat.id !== 'docs' && cat.id !== 'money' && cat.id !== 'work' && cat.id !== 'army') return;
-            const btn = document.createElement('button');
-            btn.className = 'filter-btn' + (cat.id === currentCat ? ' active' : '');
-            btn.textContent = cat.label;
-            btn.onclick = () => { currentCat = cat.id; renderFilters(); renderCards(); };
-            box.appendChild(btn);
+        CATS.forEach(c => {
+            const b = document.createElement('button');
+            b.className = 'pill' + (c.id === cat ? ' active' : '');
+            b.textContent = c.label;
+            b.onclick = () => { cat = c.id; renderPills(); renderCards(); };
+            box.appendChild(b);
         });
     }
 
     function renderCards() {
-        const query = document.getElementById('search-input').value.trim().toLowerCase();
-        const grid = document.getElementById('cards-grid');
+        const q = document.getElementById('search').value.toLowerCase().trim();
+        const grid = document.getElementById('grid');
         grid.innerHTML = '';
 
-        const filtered = ITEMS.filter(item => {
-            if (ageMode === 16) {
-                if (item.minAge && item.minAge > 16) return false;
-                if (item.id === 'nalogi' || item.id === 'bank_credits' || item.id === 'rent' || item.id === 'gas' || item.id === 'zhkh' || item.id === 'kapremont' || item.id === 'fines' || item.id === 'samozanyat') return false;
-            }
-            if (currentCat !== 'all' && item.cat !== currentCat) return false;
-            if (query) {
-                return item.title.toLowerCase().includes(query) ||
-                    item.short.toLowerCase().includes(query) ||
-                    item.what.toLowerCase().includes(query) ||
-                    item.where.toLowerCase().includes(query);
-            }
+        const list = ITEMS.filter(i => {
+            if (age === 16 && i.min > 16) return false;
+            if (age === 16 && ['zhkh','gas','rent','nalog','fines','self','credits'].includes(i.id)) return false;
+            if (cat !== 'all' && i.cat !== cat) return false;
+            if (q && !(i.title + i.short + i.what).toLowerCase().includes(q)) return false;
             return true;
         });
 
-        if (filtered.length === 0) {
-            grid.innerHTML = '<div class="empty-state">Ничего не найдено 😢</div>';
+        if (!list.length) {
+            grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;">Ничего не найдено.</p>';
             return;
         }
 
-        filtered.forEach(item => {
+        list.forEach(i => {
             const card = document.createElement('div');
             card.className = 'card';
-            card.onclick = () => openModal(item.id);
+            card.onclick = () => openCard(i);
             card.innerHTML = `
-                <div class="card-top">
-                    <span class="card-icon">${item.icon}</span>
-                    <span class="tag">${CATEGORIES.find(c => c.id === item.cat)?.label.replace(/^[^ ]+ /, '') || ''}</span>
+                <div class="card-head">
+                    <span class="card-icon">${i.icon}</span>
+                    ${i.urgent ? '<span class="badge-urgent">важно</span>' : ''}
                 </div>
-                <h3>${item.title}</h3>
-                <p>${item.short}</p>
-                <div class="card-footer">
-                    <span class="${item.isUrgent ? 'urgent' : ''}">⏰ ${item.deadline}</span>
-                    <span>Подробнее →</span>
-                </div>
+                <h3>${i.title}</h3>
+                <p>${i.short}</p>
             `;
             grid.appendChild(card);
         });
     }
 
-    function openModal(id) {
-        const item = ITEMS.find(i => i.id === id);
-        if (!item) return;
-
-        const modal = document.getElementById('modal-content');
-        modal.innerHTML = `
-            <button class="modal-close" onclick="closeModal()">✕</button>
-            <h2>${item.icon} ${item.title}</h2>
-            <span class="tag modal-tag">${CATEGORIES.find(c => c.id === item.cat)?.label || ''}</span>
-            <div class="info-block"><h4>Что это и зачем</h4><p>${item.what}</p></div>
-            <div class="info-block"><h4>Где делать / оплачивать</h4><p>${item.where}</p></div>
-            <div class="info-block"><h4>Дедлайн / важно</h4><p class="${item.isUrgent ? 'urgent' : ''}">${item.deadline}</p></div>
-            <div class="info-block"><h4>Лайфхаки и нюансы</h4><ul>${item.extra.map(e => `<li>${e}</li>`).join('')}</ul></div>
-            <div class="modal-actions">
-                <a href="${item.link}" target="_blank" rel="noopener" class="btn-primary">${item.linkText}</a>
-                <button class="btn-secondary" onclick="copyInfo('${item.title}')">Скопировать суть</button>
-            </div>
+    function openCard(i) {
+        document.getElementById('modal').innerHTML = `
+            <button class="close" onclick="closeModal()">✕</button>
+            <h2>${i.icon} ${i.title}</h2>
+            <div class="m-block"><h4>Зачем это</h4><p>${i.what}</p></div>
+            <div class="m-block"><h4>Где делать</h4><p>${i.where}</p></div>
+            <div class="m-block"><h4>Сроки</h4><p>${i.deadline}</p></div>
+            <div class="m-block"><h4>Советы</h4><ul>${i.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>
+            <a href="${i.link}" target="_blank" class="btn" style="display:inline-block;text-decoration:none;margin-top:8px;">${i.linkText}</a>
         `;
-        document.getElementById('modal-overlay').classList.add('open');
-        document.body.style.overflow = 'hidden';
+        document.getElementById('overlay').classList.add('open');
     }
 
     function closeModal(e) {
-        if (e && e.target && e.target.id !== 'modal-overlay') return;
-        document.getElementById('modal-overlay').classList.remove('open');
-        document.body.style.overflow = '';
-    }
-
-    function copyInfo(title) {
-        const item = ITEMS.find(i => i.title === title);
-        if (!item) return;
-        const text = `${item.title}\n${item.short}\nГде: ${item.where}\nСроки: ${item.deadline}\nСсылка: ${item.link}`;
-        navigator.clipboard.writeText(text).then(() => alert('Скопировано!'));
-    }
-
-    function calcJkh() {
-        const area = parseFloat(document.getElementById('calc-area').value) || 0;
-        const people = parseFloat(document.getElementById('calc-people').value) || 0;
-        const electric = parseFloat(document.getElementById('calc-electric').value) || 0;
-        const water = parseFloat(document.getElementById('calc-water').value) || 0;
-        const tElectric = parseFloat(document.getElementById('calc-tariff-electric').value) || 0;
-        const tWater = parseFloat(document.getElementById('calc-tariff-water').value) || 0;
-        const tMaint = parseFloat(document.getElementById('calc-tariff-maint').value) || 0;
-        const tHeat = parseFloat(document.getElementById('calc-tariff-heat').value) || 0;
-
-        const sumElectric = electric * tElectric;
-        const sumWater = water * tWater;
-        const sumMaint = area * tMaint;
-        const sumHeat = area * tHeat;
-        const total = sumElectric + sumWater + sumMaint + sumHeat;
-
-        const res = document.getElementById('calc-result');
-        res.style.display = 'flex';
-        res.innerHTML = `
-            <div class="row"><span>Электричество</span><span>${sumElectric.toFixed(0)} ₽</span></div>
-            <div class="row"><span>Вода</span><span>${sumWater.toFixed(0)} ₽</span></div>
-            <div class="row"><span>Содержание и ремонт</span><span>${sumMaint.toFixed(0)} ₽</span></div>
-            <div class="row"><span>Отопление (в сезон)</span><span>${sumHeat.toFixed(0)} ₽</span></div>
-            <div class="row total"><span>Итого ориентировочно</span><span>${total.toFixed(0)} ₽</span></div>
-            <div style="font-size:0.8rem;color:#a1a1aa;margin-top:6px;">* Без учёта капремонта, вывоза мусора, ОДН и субсидий. Точные суммы — в квитанции.</div>
-        `;
-    }
-
-    function updateContacts() {
-        const city = document.getElementById('city-select').value;
-        const box = document.getElementById('contacts-box');
-        box.innerHTML = '';
-        (CONTACTS[city] || []).forEach(c => {
-            const div = document.createElement('div');
-            div.className = 'contact-card';
-            div.innerHTML = `<div class="c-title">${c.title}</div><div class="c-val">${c.val}</div>`;
-            box.appendChild(div);
-        });
-    }
-
-    function generateApplication() {
-        const fio = document.getElementById('app-fio').value.trim() || 'ФИО';
-        const addr = document.getElementById('app-address').value.trim() || 'Адрес';
-        const period = document.getElementById('app-period').value.trim() || 'Период';
-        const reasonMap = {
-            'временное отсутствие': 'временное отсутствие по адресу',
-            'некачественная услуга': 'оказание услуги ненадлежащего качества',
-            'ошибка в квитанции': 'ошибка в начислении платы'
-        };
-        const reason = reasonMap[document.getElementById('app-reason').value];
-
-        const text = `В управляющую компанию / ГИС ЖКХ\n\nОт: ${fio}\nАдрес: ${addr}\n\nЗАЯВЛЕНИЕ\nо перерасчёте платы за жилищно-коммунальные услуги\n\nПрошу произвести перерасчёт платы за ЖКУ за период: ${period}.\nПричина: ${reason}.\n\nПрошу учесть, что услуги в указанный период не оказывались / оказывались ненадлежащим образом / начисление произведено с ошибкой.\n\nПриложения (при наличии): акт, фото, справка.\n\nДата: ${new Date().toLocaleDateString('ru-RU')}\nПодпись: ________ / ${fio} /`;
-
-        const out = document.getElementById('app-output');
-        out.textContent = text;
-        out.style.display = 'block';
-        document.getElementById('app-copy-row').style.display = 'flex';
-    }
-
-    function copyApplication() {
-        const text = document.getElementById('app-output').textContent;
-        navigator.clipboard.writeText(text).then(() => alert('Заявление скопировано!'));
-    }
-
-    function renderCalendar() {
-        const box = document.getElementById('cal-list');
-        box.innerHTML = '';
-        CALENDAR.forEach(item => {
-            const isDone = doneCalendar.includes(item.id);
-            const div = document.createElement('div');
-            div.className = 'cal-item';
-            div.innerHTML = `
-                <div class="cal-left">
-                    <div class="cal-title">${item.title}</div>
-                    <div class="cal-date">${item.date}</div>
-                    <div class="cal-desc">${item.desc}</div>
-                </div>
-                <div class="cal-check ${isDone ? 'done' : ''}" onclick="toggleCal('${item.id}')">${isDone ? '✓' : ''}</div>
-            `;
-            box.appendChild(div);
-        });
-    }
-
-    function toggleCal(id) {
-        if (doneCalendar.includes(id)) doneCalendar = doneCalendar.filter(x => x !== id);
-        else doneCalendar.push(id);
-        localStorage.setItem('adult_calendar', JSON.stringify(doneCalendar));
-        renderCalendar();
+        if (e && e.target.id !== 'overlay') return;
+        document.getElementById('overlay').classList.remove('open');
     }
 
     function renderChecklist() {
         const box = document.getElementById('checklist');
-        const list = getChecklist();
+        const list = age === 16 ? CHECKS_16 : CHECKS_18;
         box.innerHTML = '';
-        list.forEach(item => {
-            const isDone = doneChecks.includes(item.id);
+        list.forEach((text, idx) => {
+            const id = age + '_' + idx;
+            const done = doneChecks.includes(id);
             const div = document.createElement('div');
-            div.className = 'check-item' + (isDone ? ' done' : '');
-            div.onclick = () => toggleCheck(item.id);
-            div.innerHTML = `
-                <div class="check-box">${isDone ? '✓' : ''}</div>
-                <div class="check-text">${item.text}</div>
-            `;
+            div.className = 'list-item' + (done ? ' done' : '');
+            div.onclick = () => {
+                if (doneChecks.includes(id)) doneChecks = doneChecks.filter(x => x !== id);
+                else doneChecks.push(id);
+                localStorage.setItem('chk', JSON.stringify(doneChecks));
+                renderChecklist();
+            };
+            div.innerHTML = `<span class="li-title">${text}</span><div class="check-circle">${done ? '✓' : ''}</div>`;
             box.appendChild(div);
         });
-        updateProgress();
+        const doneCount = list.filter((_, idx) => doneChecks.includes(age + '_' + idx)).length;
+        document.getElementById('progress-label').textContent = `Выполнено ${doneCount} из ${list.length}`;
+        document.getElementById('progress-fill').style.width = Math.round(doneCount / list.length * 100) + '%';
     }
 
-    function toggleCheck(id) {
-        if (doneChecks.includes(id)) doneChecks = doneChecks.filter(x => x !== id);
-        else doneChecks.push(id);
-        localStorage.setItem('adult_checklist', JSON.stringify(doneChecks));
-        renderChecklist();
+    function renderCalendar() {
+        const box = document.getElementById('calendar');
+        box.innerHTML = '';
+        CALENDAR.forEach(c => {
+            const done = doneCal.includes(c.id);
+            const div = document.createElement('div');
+            div.className = 'list-item' + (done ? ' done' : '');
+            div.onclick = () => {
+                if (doneCal.includes(c.id)) doneCal = doneCal.filter(x => x !== c.id);
+                else doneCal.push(c.id);
+                localStorage.setItem('cal', JSON.stringify(doneCal));
+                renderCalendar();
+            };
+            div.innerHTML = `<div><div class="li-title">${c.title}</div><div class="li-desc">${c.desc}</div></div><div class="check-circle">${done ? '✓' : ''}</div>`;
+            box.appendChild(div);
+        });
     }
 
-    function updateProgress() {
-        const list = getChecklist();
-        const count = doneChecks.filter(id => list.some(i => i.id === id)).length;
-        const total = list.length;
-        const percent = Math.round((count / total) * 100);
-        document.getElementById('progress-text').textContent = `${count} из ${total}`;
-        document.getElementById('progress-bar').style.width = percent + '%';
+    function calcJkh() {
+        const area = +document.getElementById('c-area').value || 0;
+        const elec = +document.getElementById('c-elec').value || 0;
+        const water = +document.getElementById('c-water').value || 0;
+        const tE = +document.getElementById('t-elec').value || 0;
+        const tW = +document.getElementById('t-water').value || 0;
+        const tM = +document.getElementById('t-maint').value || 0;
+        const tH = +document.getElementById('t-heat').value || 0;
+
+        const sum = {
+            elec: elec * tE,
+            water: water * tW,
+            maint: area * tM,
+            heat: area * tH
+        };
+        const total = sum.elec + sum.water + sum.maint + sum.heat;
+
+        const box = document.getElementById('jkh-result');
+        box.style.display = 'block';
+        box.innerHTML = `
+            <div class="res-line"><span>Электричество</span><span>${Math.round(sum.elec)} ₽</span></div>
+            <div class="res-line"><span>Вода</span><span>${Math.round(sum.water)} ₽</span></div>
+            <div class="res-line"><span>Содержание</span><span>${Math.round(sum.maint)} ₽</span></div>
+            <div class="res-line"><span>Отопление</span><span>${Math.round(sum.heat)} ₽</span></div>
+            <div class="res-line res-total"><span>Итого</span><span>${Math.round(total)} ₽</span></div>
+        `;
     }
 
-    function askAI() {
-        const q = prompt('О чём спросить ИИ? (Например: как оформить самозанятость)', 'Как оформить самозанятость в России пошагово');
+    function makeApp() {
+        const fio = document.getElementById('a-fio').value.trim() || 'ФИО';
+        const addr = document.getElementById('a-addr').value.trim() || 'Адрес';
+        const period = document.getElementById('a-period').value.trim() || 'Период';
+        const reason = document.getElementById('a-reason').value.toLowerCase();
+
+        const text = `В управляющую компанию / ГИС ЖКХ\n\nОт: ${fio}\nАдрес: ${addr}\n\nЗАЯВЛЕНИЕ\nПрошу пересчитать плату за ЖКУ за период: ${period}.\nПричина: ${reason}.\n\nДата: ${new Date().toLocaleDateString('ru-RU')}\nПодпись: ________`;
+
+        const prev = document.getElementById('app-preview');
+        prev.textContent = text;
+        prev.style.display = 'block';
+        document.getElementById('app-copy').style.display = 'inline-block';
+    }
+
+    function copyApp() {
+        navigator.clipboard.writeText(document.getElementById('app-preview').textContent).then(() => alert('Текст скопирован'));
+    }
+
+    function renderContacts() {
+        const city = document.getElementById('city').value;
+        const box = document.getElementById('contacts');
+        box.innerHTML = '';
+        (CONTACTS[city] || []).forEach(([name, val]) => {
+            const d = document.createElement('div');
+            d.className = 'contact';
+            d.innerHTML = `<b>${name}</b><span>${val}</span>`;
+            box.appendChild(d);
+        });
+    }
+
+    function officialSearch() {
+        const q = prompt('Что найти?', 'как оформить самозанятость');
         if (!q) return;
-        const url = `https://ya.ru/search/?text=${encodeURIComponent(q + ' официальный сайт госуслуги')}`;
-        alert('⚠️ ВАЖНО: ИИ может ошибаться. Всегда проверяй информацию на gosuslugi.ru, nalog.ru и dom.gosuslugi.ru. Сейчас открою поиск.');
-        window.open(url, '_blank');
+        window.open('https://ya.ru/search/?text=' + encodeURIComponent(q + ' site:gosuslugi.ru OR site:nalog.ru OR site:dom.gosuslugi.ru'), '_blank');
     }
 
-    renderFilters();
+    renderPills();
     renderCards();
-    renderCalendar();
     renderChecklist();
-    updateContacts();
-    setAgeMode(18);
+    renderCalendar();
+    renderContacts();
 </script>
 </body>
 </html>
