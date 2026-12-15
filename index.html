@@ -206,6 +206,21 @@
             font-family: Georgia, serif; font-size: 0.9rem; white-space: pre-wrap;
             border: 1px solid #cbd5e1; margin-top: 12px; display: none;
         }
+
+        /* Партнёрские карточки */
+        .partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+        .partner-card {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+            padding: 16px; display: flex; flex-direction: column; gap: 8px;
+        }
+        .partner-card h3 { margin: 0; font-size: 1rem; }
+        .partner-card p { margin: 0; font-size: 0.86rem; color: var(--muted); flex: 1; }
+        .partner-card .btn { margin-top: 4px; }
+        .disclaimer {
+            background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+            padding: 12px 14px; font-size: 0.82rem; color: var(--muted); margin-bottom: 16px;
+        }
+
         @media (max-width: 520px) {
             .form-row { grid-template-columns: 1fr; }
         }
@@ -231,6 +246,7 @@
         <button class="tab active" onclick="openTab('guide', this)">Гид</button>
         <button class="tab" onclick="openTab('todo', this)">Дела и платежи</button>
         <button class="tab" onclick="openTab('calc', this)">ЖКХ и заявления</button>
+        <button class="tab" onclick="openTab('services', this)">Сервисы</button>
         <button class="tab" onclick="openTab('help', this)">Помощь</button>
     </div>
 
@@ -302,7 +318,52 @@
         </div>
     </div>
 
-    <!-- ВКЛАДКА 4: ПОМОЩЬ -->
+    <!-- ВКЛАДКА 4: СЕРВИСЫ (партнёрские кнопки) -->
+    <div id="page-services" class="page">
+        <div class="block">
+            <h2>Полезные сервисы</h2>
+            <div class="disclaimer">
+                <b>Дисклеймер:</b> это неофициальный справочник. Некоторые ссылки ниже — партнёрские: если ты оформишь сервис по ним, проект может получить небольшое вознаграждение. Это не влияет на цену для тебя. Всегда проверяй условия на официальных сайтах.
+            </div>
+            <div class="partner-grid">
+                <div class="partner-card">
+                    <h3>💳 Банковская карта с 14/18 лет</h3>
+                    <p>Дебетовая карта для стипендии, подработок и повседневных трат. Сравни условия банков.</p>
+                    <!-- ЗАМЕНИ ССЫЛКУ НА ПАРТНЁРСКУЮ -->
+                    <a class="btn" href="https://example.com/partner-card" target="_blank" rel="noopener nofollow sponsored">Подобрать карту</a>
+                </div>
+                <div class="partner-card">
+                    <h3>🏦 Проверка кредитной истории</h3>
+                    <p>Узнай, нет ли на тебе чужих кредитов и как выглядит твоя история. Проверка бесплатна.</p>
+                    <!-- ЗАМЕНИ ССЫЛКУ НА ПАРТНЁРСКУЮ -->
+                    <a class="btn" href="https://example.com/partner-credit" target="_blank" rel="noopener nofollow sponsored">Проверить историю</a>
+                </div>
+                <div class="partner-card">
+                    <h3>💼 Самозанятость за 5 минут</h3>
+                    <p>Легально работать на себя: 4% с физлиц, 6% с юрлиц. Чеки прямо в приложении.</p>
+                    <!-- ЗАМЕНИ ССЫЛКУ НА ПАРТНЁРСКУЮ -->
+                    <a class="btn" href="https://example.com/partner-self" target="_blank" rel="noopener nofollow sponsored">Оформить самозанятость</a>
+                </div>
+                <div class="partner-card">
+                    <h3>🤖 Напоминалка в Telegram</h3>
+                    <p>Бот напомнит про счётчики, налоги и штрафы. Не пропустишь сроки.</p>
+                    <!-- ЗАМЕНИ ССЫЛКУ НА СВОЕГО БОТА -->
+                    <a class="btn" href="https://t.me/your_bot" target="_blank" rel="noopener">Открыть бота</a>
+                </div>
+                <div class="partner-card">
+                    <h3>📄 Шаблоны документов</h3>
+                    <p>Договор аренды, заявление на перерасчёт ЖКХ, жалоба в Госжилинспекцию.</p>
+                    <!-- ЗАМЕНИ ССЫЛКУ НА СВОЙ ПРОДУКТ / БОТА / BOOSTY -->
+                    <a class="btn" href="https://example.com/partner-docs" target="_blank" rel="noopener nofollow sponsored">Получить шаблоны</a>
+                </div>
+            </div>
+            <p style="font-size:0.8rem;color:var(--muted);margin-top:14px;">
+                * Ссылки-заглушки. Замени их на свои партнёрские ссылки из CPA-сети (Admitad, SalesDoubler и т.д.) и на своего Telegram-бота.
+            </p>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 5: ПОМОЩЬ -->
     <div id="page-help" class="page">
         <div class="block">
             <h2>Контакты по городу</h2>
@@ -408,19 +469,14 @@
           where: 'Приложение «Мой налог».',
           tips: ['Лимит 2,4 млн ₽ в год.'],
           link: 'https://lknpd.nalog.ru', linkText: 'Мой налог' },
-       {
-    id: 'fines', cat: 'money', icon: '🚔', min: 18,
-    title: 'Штрафы и скидка 25%',
-    short: 'Проверяй на Госуслугах. Скидка 25% действует 30 дней со дня постановления.',
-    deadline: '30 дней', urgent: true,
-    what: 'Штрафы ГИБДД и других ведомств. С 01.01.2025 скидка составляет 25% (оплата 75% суммы).',
-    where: 'Госуслуги → Штрафы.',
-    tips: [
-        'Скидка не действует на пьяное вождение, повторные нарушения и грубые статьи.',
-        'Льготный срок — 30 дней с даты вынесения постановления.'
-    ],
-    link: 'https://www.gosuslugi.ru', linkText: 'Проверить штрафы'
-}
+        { id: 'fines', cat: 'money', icon: '🚔', min: 18, title: 'Штрафы и скидка 25%', short: 'Проверяй на Госуслугах. Скидка 25% действует 30 дней со дня постановления.', deadline: '30 дней', urgent: true,
+          what: 'Штрафы ГИБДД и других ведомств. С 01.01.2025 скидка составляет 25% (оплата 75% суммы).',
+          where: 'Госуслуги → Штрафы.',
+          tips: [
+              'Скидка не действует на пьяное вождение, повторные нарушения и грубые статьи.',
+              'Льготный срок — 30 дней с даты вынесения постановления.'
+          ],
+          link: 'https://www.gosuslugi.ru', linkText: 'Проверить штрафы' },
         { id: 'oms', cat: 'health', icon: '🩺', min: 14, title: 'Полис ОМС', short: 'Бесплатная медицина, прикрепление к поликлинике.', deadline: 'При переезде', urgent: false,
           what: 'Полис даёт право на бесплатную помощь.',
           where: 'Госуслуги → Здоровье.',
@@ -457,7 +513,7 @@
     const CALENDAR = [
         { id: 'k1', title: 'Оплатить ЖКХ', desc: 'до 10 числа каждого месяца' },
         { id: 'k2', title: 'Передать показания счётчиков', desc: 'до 25–26 числа' },
-        { id: 'k3', title: 'Штрафы со скидкой', desc: 'в первые 20 дней' },
+        { id: 'k3', title: 'Штрафы со скидкой 25%', desc: 'в течение 30 дней' },
         { id: 'k4', title: 'Налоги физлица', desc: 'до 1 декабря' },
         { id: 'k5', title: 'Проверка газового оборудования', desc: 'раз в год' }
     ];
